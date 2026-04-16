@@ -1,0 +1,9 @@
+FROM mcr.microsoft.com/playwright:v1.55.0-noble
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends git openssh-client ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+ENV CI=1

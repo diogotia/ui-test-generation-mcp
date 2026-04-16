@@ -1,0 +1,21 @@
+{
+  "name": "playwright-mcp-verify",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "example": "examples",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "PW_SKIP_WEB_SERVER=1 playwright test",
+    "test:qa": "PW_SKIP_WEB_SERVER=1 playwright test tests/playwright-mcp-verify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}

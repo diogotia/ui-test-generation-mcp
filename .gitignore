@@ -1,0 +1,25 @@
+node_modules/
+artifacts/test-results/
+artifacts/playwright-report/
+artifacts/test-analysis/
+.vscode/mcp.json
+.idea
+.env
+sessions/
+.claude/
+.mcp.json
+
+# Demo project: generated outputs from generation scripts
+artifacts/
+playwright-report/
+test-results/
+
+# Generated tests/configs from MCP generation tools
+tests/generated-*.js
+tests/generated-suite-*.js
+tests/**/generated-*.test.js
+tests/**/generated-suite-*.json
+tests/visual/
+tests/performance/
+tests/accessibility/
+projects/

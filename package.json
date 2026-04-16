@@ -1,0 +1,109 @@
+{
+  "name": "playwright-test-generator-mcp",
+  "version": "1.0.0",
+  "description": "Playwright Browser Automation MCP Server",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/microsoft/playwright-mcp.git"
+  },
+  "homepage": "https://playwright.dev",
+  "engines": {
+    "node": ">=18"
+  },
+  "author": {
+    "name": "uc4m5r8"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "npm run update-readme && eslint . && tsc --noEmit",
+    "lint-fix": "eslint . --fix",
+    "update-readme": "node utils/update-readme.js",
+    "watch": "tsc --watch",
+    "test": "playwright test",
+    "test:setup": "PW_SKIP_WEB_SERVER=1 playwright test tests/project-setup.spec.js --project=chromium",
+    "ctest": "playwright test --project=chrome",
+    "ftest": "playwright test --project=firefox",
+    "wtest": "playwright test --project=webkit",
+    "run-server": "node lib/browserServer.js",
+    "clean": "rm -rf lib",
+    "npm-publish": "npm run clean && npm run build && npm run test && npm publish",
+    "generate-tests": "node scripts/generate-tests.js",
+    "record-ticket-video": "node scripts/record-scenario-header-video.js",
+    "record-ticket-video-with-jira": "node scripts/record-ticket-video-with-jira.js",
+    "record-ticket-video_with_jira": "node scripts/record-ticket-video-with-jira.js",
+    "run-atf-tests": "node scripts/run-atf-tests.js",
+    "test:report": "playwright show-report artifacts/playwright-report",
+    "test-mcp-spec": "node lib/mcp/run-spec.js",
+    "test-mcp": "node lib/mcp/run-spec.js --verbose",
+    "test-mcp-generate": "node lib/mcp/run-mcp-generate-test.js",
+    "generate-mcp-regression": "node lib/mcp/generate_mcp_regression.js",
+    "analyse-regration-improve": "node lib/mcp/analyse_regration_improve.js",
+    "mcp-execute-tests": "node lib/mcp/mcp-execute-tests.js",
+    "generate-tools": "node lib/mcp/run-generation-tools.js",
+    "generate-tools-with-crowl": "node lib/mcp/run-generation-tools-with-crowl.js",
+    "generate-tools-with-crowl-count": "node lib/mcp/run-generation-tools-with-crowl-count.js",
+    "generate-tools:verbose": "node lib/mcp/run-generation-tools.js --verbose",
+    "generate-tools-selfe-healed": "node lib/mcp/run-generation-tools-selfe-healed.js",
+    "generate:test-automation": "node lib/mcp/run-generation-tools.js --tool generate_test_automation",
+    "generate:test-suite": "node lib/mcp/run-generation-tools.js --tool create_test_suite",
+    "generate:visual-tests": "node lib/mcp/run-generation-tools.js --tool generate_visual_tests",
+    "generate:performance": "node lib/mcp/run-generation-tools.js --tool generate_performance_tests",
+    "generate:accessibility": "node lib/mcp/run-generation-tools.js --tool generate_accessibility_tests",
+    "generate:detect-elements": "node lib/mcp/run-generation-tools.js --tool generate_detect_elements_tests",
+    "analyze": "node lib/mcp/run-analysis-tools.js",
+    "run-regression-and-test": "node scripts/run-regression-and-test.js",
+    "jenkins:generate-and-run": "bash scripts/jenkins-generate-and-run.sh",
+    "test-p1": "BASE_URL=${BASE_URL:-http://localhost:3000/} PW_SKIP_WEB_SERVER=1 playwright test tests/p1",
+    "test-playwright-mcp-verify-qa": "PW_SKIP_WEB_SERVER=1 playwright test tests/playwright-mcp-verify-qa",
+    "test:sample-config": "playwright test -c playwright-sample.config.js",
+    "test-cp37": "PW_SKIP_WEB_SERVER=1 playwright test tests/cp37",
+    "test-cp31": "BASE_URL=${BASE_URL:-http://localhost:3000/} PW_SKIP_WEB_SERVER=1 playwright test tests/cp31",
+    "as1:generate-auth": "bash scripts/run-as1-generate-tools-selfe-healed.sh",
+    "as1:test": "BASE_URL=${BASE_URL:-http://localhost:3000/} PW_SKIP_WEB_SERVER=1 playwright test tests/as1",
+    "test-cr31": "PW_SKIP_WEB_SERVER=1 playwright test tests/cr31",
+    "test-ac1": "PW_SKIP_WEB_SERVER=1 playwright test tests/ac1",
+    "test-cr771": "PW_SKIP_WEB_SERVER=1 playwright test tests/cr771",
+    "test-cp1": "PW_SKIP_WEB_SERVER=1 playwright test tests/cp1"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.16.0",
+    "commander": "^13.1.0",
+    "debug": "^4.4.1",
+    "dotenv": "^17.2.0",
+    "mime": "^4.0.7",
+    "playwright": "^1.55.0-alpha-1753913825000",
+    "playwright-core": "1.55.0-alpha-1753913825000",
+    "ws": "^8.18.1",
+    "zod": "^3.24.1",
+    "zod-to-json-schema": "^3.24.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@eslint/js": "^9.19.0",
+    "@playwright/test": "^1.55.0-alpha-1753913825000",
+    "@stylistic/eslint-plugin": "^3.0.1",
+    "@types/debug": "^4.1.12",
+    "@types/node": "^22.13.10",
+    "@types/ws": "^8.18.1",
+    "@typescript-eslint/eslint-plugin": "^8.26.1",
+    "@typescript-eslint/parser": "^8.26.1",
+    "@typescript-eslint/utils": "^8.26.1",
+    "esbuild": "^0.27.2",
+    "eslint": "^9.19.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-notice": "^1.0.0",
+    "typescript": "^5.8.2"
+  },
+  "bin": {
+    "mcp-server-playwright": "cli.js",
+    "mcp-server-qa-prompts": "lib/mcp/mcp_jira/cli.js"
+  }
+}

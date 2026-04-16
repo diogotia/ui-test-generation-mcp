@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-03-08T13:47:05.332Z",
+  "baseUrl": "http://localhost:3000",
+  "tools": [
+    {
+      "name": "generate_test_automation",
+      "description": "Generate automated test code from scenarios",
+      "status": "succeeded",
+      "result": "Test file generated: tests/generated-1772977625332.js"
+    },
+    {
+      "name": "create_test_suite",
+      "description": "Create comprehensive test suite",
+      "status": "succeeded",
+      "result": "{\n  \"baseUrl\": \"http://localhost:3000\",\n  \"framework\": \"playwright\",\n  \"scenarios\": [\n    \"Homepage hero section display\",\n    \"Features section interaction\",\n    \"Navigation menu functionality\",\n    \"Form submission\",\n    \"Responsive layout across viewports\"\n  ],\n  \"features\": {\n    \"assertions\": true,\n    \"errorHandling\": true\n  },\n  \"outputPath\": \"./tests/generated-suite-localhost.js\",\n  \"generatedAt\": \"2026-03-08T13:47:05.333Z\",\n  \"status\": \"generated\",\n  \"codeGenerated\": true\n}"
+    },
+    {
+      "name": "generate_visual_tests",
+      "description": "Generate visual regression tests",
+      "status": "succeeded",
+      "result": "Visual regression tests generated!\n  Configuration: tests/visual/localhost/visual-test-config.json\n  Snapshots: 4 pages × 3 viewports\n  Output directory: ./tests/visual/localhost\n  Playwright test: tests/visual/localhost/generated-visual.test.js"
+    },
+    {
+      "name": "generate_performance_tests",
+      "description": "Generate performance measurement tests",
+      "status": "succeeded",
+      "result": "Performance tests generated!\n  Configuration: ./tests/performance/performance-config.json\n  Metrics: fcp, lcp, cls, ttfb, loadTime\n  Iterations: 3\n  Output directory: ./tests/performance\n  Playwright test: ./tests/performance/generated-performance.test.js"
+    },
+    {
+      "name": "generate_accessibility_tests",
+      "description": "Generate WCAG compliance tests",
+      "status": "succeeded",
+      "result": "Accessibility tests generated successfully!\n  Report: tests/accessibility/localhost/report.json\n  HTML: tests/accessibility/localhost/report.html\n  Playwright test: tests/accessibility/localhost/generated-accessibility.test.js"
+    },
+    {
+      "name": "generate_detect_elements_tests",
+      "description": "Generate selector-driven tests from detect_page_elements analysis",
+      "status": "succeeded",
+      "result": "Detect-elements Playwright test generated!\n  Output file: ./tests/generated-detect-elements-localhost.test.js\n  Buttons covered: 0\n  Links covered: 0\n  Source: fallback (no analysis data and live detection failed: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3000/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/\", waiting until \"domcontentloaded\"\u001b[22m\n)"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "succeeded": 6,
+    "failed": 0
+  }
+}
